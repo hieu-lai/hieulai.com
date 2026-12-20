@@ -17,6 +17,14 @@ const PROJECTS = [
       'Full-stack platform enabling players to reserve and pay for courts while clubs manage schedules, permissions, recurring events, booking conflicts, and payment recovery.',
     tech: [],
   },
+  {
+    imageKey: 'async-combobox.png',
+    title: 'Async Combobox',
+    link: 'https://asynccombobox.hieulai.com/',
+    description:
+      'A React combobox that searches as you type, loads more results as you scroll, and supports single or multiple selections.',
+    tech: [],
+  },
 ]
 
 export function Projects() {
