@@ -34,6 +34,63 @@ export const BackgroundRippleEffect = ({
     return () => observer.disconnect()
   }, [])
 
+  useEffect(() => {
+    const container = ref.current
+    const page = container?.parentElement
+    if (!container || !page) return
+
+    let hovered: Element | undefined
+    function cellAt(event: MouseEvent) {
+      if (
+        event.target instanceof Element &&
+        event.target.closest('a, button, [role="button"]')
+      )
+        return
+      return document
+        .elementsFromPoint(event.clientX, event.clientY)
+        .find(
+          (element) =>
+            element.classList.contains('cell') && container?.contains(element),
+        )
+    }
+
+    function clearHover() {
+      hovered?.removeAttribute('data-hovered')
+      hovered = undefined
+    }
+
+    function handleMove(event: MouseEvent) {
+      const cell = cellAt(event)
+      if (cell === hovered) return
+      clearHover()
+      hovered = cell
+      hovered?.setAttribute('data-hovered', '')
+    }
+
+    function handleClick(event: MouseEvent) {
+      if (!event.detail || window.getSelection()?.type === 'Range') return
+      const cell = cellAt(event)
+      if (!cell) return
+
+      const ripple = {
+        id: nextRippleId.current++,
+        row: Number(cell.getAttribute('data-row')),
+        col: Number(cell.getAttribute('data-col')),
+      }
+      setRipples((active) => [...active, ripple])
+    }
+
+    page.addEventListener('mousemove', handleMove)
+    page.addEventListener('mouseleave', clearHover)
+    page.addEventListener('click', handleClick)
+    return () => {
+      clearHover()
+      page.removeEventListener('mousemove', handleMove)
+      page.removeEventListener('mouseleave', clearHover)
+      page.removeEventListener('click', handleClick)
+    }
+  }, [])
+
   return (
     <div
       ref={ref}
@@ -57,11 +114,6 @@ export const BackgroundRippleEffect = ({
           onRippleComplete={(id) => {
             setRipples((active) => active.filter((ripple) => ripple.id !== id))
           }}
-          onCellClick={(row, col) => {
-            const ripple = { id: nextRippleId.current++, row, col }
-            setRipples((active) => [...active, ripple])
-          }}
-          interactive
         />
       </div>
     </div>
@@ -77,8 +129,6 @@ type DivGridProps = {
   fillColor: string
   ripples: Ripple[]
   onRippleComplete: (id: number) => void
-  onCellClick?: (row: number, col: number) => void
-  interactive?: boolean
 }
 
 type CellStyle = React.CSSProperties & {
@@ -96,8 +146,6 @@ const DivGrid = ({
   fillColor = 'rgba(14,165,233,0.3)',
   ripples,
   onRippleComplete,
-  onCellClick = () => {},
-  interactive = true,
 }: DivGridProps) => {
   const cells = useMemo(
     () => Array.from({ length: rows * cols }, (_, idx) => idx),
@@ -122,17 +170,13 @@ const DivGrid = ({
         return (
           <div
             key={idx}
-            className={cn(
-              'cell relative border-[0.5px] opacity-40 transition-opacity duration-150 will-change-transform hover:opacity-80 dark:shadow-[0px_0px_40px_1px_var(--cell-shadow-color)_inset]',
-              !interactive && 'pointer-events-none',
-            )}
+            data-row={rowIdx}
+            data-col={colIdx}
+            className="cell relative border-[0.5px] opacity-40 transition-opacity duration-150 will-change-transform data-hovered:opacity-80 dark:shadow-[0px_0px_40px_1px_var(--cell-shadow-color)_inset]"
             style={{
               backgroundColor: fillColor,
               borderColor: borderColor,
             }}
-            onClick={
-              interactive ? () => onCellClick(rowIdx, colIdx) : undefined
-            }
           >
             {ripples.map((ripple) => {
               const distance = Math.hypot(

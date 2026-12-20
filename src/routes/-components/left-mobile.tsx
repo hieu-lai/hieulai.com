@@ -26,7 +26,7 @@ export function LeftMobile() {
     <>
       <div
         className={cn(
-          'pointer-events-none sticky top-0 z-50 flex w-full flex-1 shrink-0 flex-row items-center justify-between border-b-2 px-4 py-3 md:hidden',
+          'sticky top-0 z-50 flex w-full flex-1 shrink-0 flex-row items-center justify-between border-b-2 px-4 py-3 md:hidden',
           hasScrolled
             ? 'bg-background/50 border-border/60 backdrop-blur-lg'
             : 'border-transparent bg-transparent',
@@ -37,11 +37,7 @@ export function LeftMobile() {
           <Tooltip>
             <TooltipTrigger
               render={
-                <a
-                  className="pointer-events-auto"
-                  href="https://github.com/hieu-lai"
-                  target="_blank"
-                >
+                <a href="https://github.com/hieu-lai" target="_blank">
                   <GithubIcon />
                 </a>
               }
@@ -51,11 +47,7 @@ export function LeftMobile() {
           <Tooltip>
             <TooltipTrigger
               render={
-                <a
-                  className="pointer-events-auto"
-                  href="https://linkedin.com/in/hieulai/"
-                  target="_blank"
-                >
+                <a href="https://linkedin.com/in/hieulai/" target="_blank">
                   <LinkedInIcon />
                 </a>
               }

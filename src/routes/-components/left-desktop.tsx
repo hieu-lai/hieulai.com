@@ -9,7 +9,7 @@ import {
 
 export function LeftDesktop() {
   return (
-    <div className="pointer-events-none sticky top-0 z-10 hidden h-dvh w-full flex-1 shrink-0 flex-col items-start justify-between px-4 py-20 md:flex">
+    <div className="sticky top-0 z-10 hidden h-dvh w-full flex-1 shrink-0 flex-col items-start justify-between px-4 py-20 md:flex">
       <div className="flex flex-col gap-4">
         <h1 className="text-4xl font-bold">Hieu Lai</h1>
         <p className="text-lg font-medium">
@@ -28,11 +28,7 @@ export function LeftDesktop() {
         <Tooltip>
           <TooltipTrigger
             render={
-              <a
-                className="pointer-events-auto"
-                href="https://github.com/hieu-lai"
-                target="_blank"
-              >
+              <a href="https://github.com/hieu-lai" target="_blank">
                 <GithubIcon />
               </a>
             }
@@ -42,11 +38,7 @@ export function LeftDesktop() {
         <Tooltip>
           <TooltipTrigger
             render={
-              <a
-                className="pointer-events-auto"
-                href="https://linkedin.com/in/hieulai/"
-                target="_blank"
-              >
+              <a href="https://linkedin.com/in/hieulai/" target="_blank">
                 <LinkedInIcon />
               </a>
             }
